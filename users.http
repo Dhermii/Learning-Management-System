@@ -1,0 +1,17 @@
+```http
+### Get all users
+GET http://localhost:8080/api/users
+
+###
+
+### Create a test student
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "Student",
+  "email": "test.student@example.com",
+  "password": "TemporaryTest123!",
+  "role": "STUDENT"
+}
