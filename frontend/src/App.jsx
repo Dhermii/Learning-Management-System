@@ -3,7 +3,8 @@ import { useState } from 'react';
 import './App.css';
 import { apiRequest, clearCredentials, setCredentials } from './api';
 import TeacherGrading from './pages/TeacherGrading';
-
+import ManageUsers from './pages/ManageUsers';
+import ManageCourses from './pages/ManageCourses';
 function asRecord(value) {
   return value !== null && typeof value === 'object' ? value : {};
 }
@@ -521,6 +522,7 @@ async function handleSubmitAssignment(event, assignmentId) {
 
   const isStudent = user.role === 'STUDENT';
   const isTeacher = user.role === 'TEACHER';
+  const isDirector = user?.role === 'DIRECTOR';
   const roleLabel = user.role.toLowerCase().replace(/^\w/, (letter) =>
     letter.toUpperCase(),
   );
@@ -544,7 +546,8 @@ async function handleSubmitAssignment(event, assignmentId) {
   'Dashboard',
   'My Courses',
   ...(isStudent ? ['Browse Courses', 'Assignments'] : []),
-  ...(isTeacher ? ['Grade Assignments'] : []), // NEW LINE
+  ...(isTeacher ? ['Manage Courses', 'Grade Assignments'] : []),
+  ...(isDirector ? ['Manage Users'] : []),
   'My Profile',
 ].map((page) => (
   <button
@@ -880,6 +883,13 @@ async function handleSubmitAssignment(event, assignmentId) {
         
 {activePage === 'Grade Assignments' && isTeacher && (
   <TeacherGrading courses={courses} />
+)}
+
+{activePage === 'Manage Users' && isDirector && (
+  <ManageUsers />
+)}
+{activePage === 'Manage Courses' && isTeacher && (
+  <ManageCourses onCoursesChanged={loadStaffCourses} />
 )}
 
 
