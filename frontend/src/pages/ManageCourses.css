@@ -169,3 +169,161 @@
     width: 100%;
   }
 }
+
+/* ===== Manage Courses: spacing improvements ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+.manage-courses,
+.manage-courses-page,
+.manage-courses-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Give each main section room to breathe */
+.manage-courses section,
+.manage-courses-page section,
+.manage-courses-container section {
+  margin-bottom: 28px;
+}
+
+/* Headings */
+.manage-courses h1,
+.manage-courses-page h1,
+.manage-courses-container h1 {
+  margin: 0 0 24px;
+  line-height: 1.4;
+}
+
+.manage-courses h2,
+.manage-courses-page h2,
+.manage-courses-container h2 {
+  margin: 0 0 18px;
+  line-height: 1.4;
+}
+
+.manage-courses h3,
+.manage-courses-page h3,
+.manage-courses-container h3 {
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+/* Forms */
+.manage-courses form,
+.manage-courses-page form,
+.manage-courses-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.manage-courses label,
+.manage-courses-page label,
+.manage-courses-container label {
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.manage-courses input,
+.manage-courses select,
+.manage-courses textarea,
+.manage-courses-page input,
+.manage-courses-page select,
+.manage-courses-page textarea,
+.manage-courses-container input,
+.manage-courses-container select,
+.manage-courses-container textarea {
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  font: inherit;
+  border-radius: 8px;
+}
+
+.manage-courses textarea,
+.manage-courses-page textarea,
+.manage-courses-container textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Buttons */
+.manage-courses button,
+.manage-courses-page button,
+.manage-courses-container button {
+  min-height: 40px;
+  padding: 10px 16px;
+  margin: 4px 6px 4px 0;
+  cursor: pointer;
+}
+
+/* Course, module and material items */
+.manage-courses article,
+.manage-courses-page article,
+.manage-courses-container article {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.manage-courses li,
+.manage-courses-page li,
+.manage-courses-container li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Learning material filenames and download buttons */
+.manage-courses .material-item,
+.manage-courses-page .material-item,
+.manage-courses-container .material-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+/* Status messages */
+.manage-courses .error-message,
+.manage-courses .success-message,
+.manage-courses-page .error-message,
+.manage-courses-page .success-message {
+  margin: 16px 0;
+  padding: 12px 14px;
+  line-height: 1.5;
+  border-radius: 8px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .manage-courses,
+  .manage-courses-page,
+  .manage-courses-container {
+    padding: 14px;
+  }
+
+  .manage-courses article,
+  .manage-courses-page article,
+  .manage-courses-container article {
+    padding: 14px;
+  }
+
+  .manage-courses button,
+  .manage-courses-page button,
+  .manage-courses-container button {
+    max-width: 100%;
+  }
+}

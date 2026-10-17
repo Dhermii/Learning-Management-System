@@ -107,3 +107,37 @@ export async function openSubmissionFile(submissionId) {
     throw error;
   }
 }
+
+
+export async function downloadLearningMaterial(materialId, fileName) {
+  const response = await fetch(
+    `${API_BASE_URL}/api/learning-materials/${materialId}/download`,
+    {
+      headers: authorizationHeader
+        ? { Authorization: authorizationHeader }
+        : {},
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      response.status === 401
+        ? 'Your login has expired. Please log in again.'
+        : response.status === 403
+          ? 'You do not have permission to download this file.'
+          : 'Could not download the learning material.'
+    );
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = fileName || 'learning-material';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}

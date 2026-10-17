@@ -5,6 +5,7 @@ import { apiRequest, clearCredentials, setCredentials } from './api';
 import TeacherGrading from './pages/TeacherGrading';
 import ManageUsers from './pages/ManageUsers';
 import ManageCourses from './pages/ManageCourses';
+import LearningMaterials from './pages/LearningMaterials';
 function asRecord(value) {
   return value !== null && typeof value === 'object' ? value : {};
 }
@@ -545,7 +546,9 @@ async function handleSubmitAssignment(event, assignmentId) {
 {[
   'Dashboard',
   'My Courses',
-  ...(isStudent ? ['Browse Courses', 'Assignments'] : []),
+  ...(isStudent
+  ? ['Browse Courses', 'Assignments', 'Learning Materials']
+  : []),
   ...(isTeacher ? ['Manage Courses', 'Grade Assignments'] : []),
   ...(isDirector ? ['Manage Users'] : []),
   'My Profile',
@@ -880,6 +883,9 @@ async function handleSubmitAssignment(event, assignmentId) {
   </section>
 )}
 
+{activePage === 'Learning Materials' && isStudent && (
+  <LearningMaterials courses={courses} />
+)}
         
 {activePage === 'Grade Assignments' && isTeacher && (
   <TeacherGrading courses={courses} />

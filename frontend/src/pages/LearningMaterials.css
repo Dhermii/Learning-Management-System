@@ -1,0 +1,164 @@
+
+.student-materials-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #1f2937;
+}
+
+.student-materials-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.student-materials-heading h2 {
+  margin: 0 0 8px;
+}
+
+.student-materials-heading p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.materials-count {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #eaf2ff;
+  color: #2455a4;
+  font-weight: 600;
+}
+
+.student-material-course {
+  margin-bottom: 26px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 4%);
+}
+
+.student-material-course h3 {
+  margin: 0 0 8px;
+}
+
+.student-material-course-code {
+  margin: 0 0 22px;
+  color: #64748b;
+}
+
+.student-material-module {
+  margin-top: 18px;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.student-material-module h4 {
+  margin: 0 0 14px;
+}
+
+.no-module-materials {
+  color: #64748b;
+  margin: 0;
+}
+
+.student-material-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px;
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.student-material-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.student-material-icon {
+  font-size: 25px;
+}
+
+.student-material-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.student-material-file-info span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.student-material-download {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2455a4;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-material-download:hover:not(:disabled) {
+  background: #193f80;
+}
+
+.student-material-download:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.materials-error {
+  margin: 12px 0;
+  padding: 12px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.materials-empty {
+  padding: 28px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .student-materials-page {
+    padding: 14px;
+  }
+
+  .student-material-course {
+    padding: 15px;
+  }
+
+  .student-material-module {
+    padding: 12px;
+  }
+
+  .student-material-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .student-material-download {
+    width: 100%;
+  }
+}
