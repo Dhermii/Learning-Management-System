@@ -1,31 +1,24 @@
-
 package com.LMS.submission;
 
 import com.LMS.assignment.Assignment;
 import com.LMS.assignment.AssignmentRepository;
-import com.LMS.course.module.CourseModule;
 import com.LMS.enrollment.EnrollmentRepository;
-import com.LMS.submission.dto.CreateSubmissionRequest;
 import com.LMS.submission.dto.GradeSubmissionRequest;
 import com.LMS.submission.dto.SubmissionResponse;
 import com.LMS.user.Role;
 import com.LMS.user.User;
 import com.LMS.user.UserRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.List;
-
 
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.io.IOException;
-
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class SubmissionServiceImpl implements SubmissionService {
@@ -35,7 +28,6 @@ public class SubmissionServiceImpl implements SubmissionService {
     private final UserRepository userRepository;
     private final EnrollmentRepository enrollmentRepository;
     private final SubmissionFileStorageService fileStorageService;
-
 
     public SubmissionServiceImpl(
             SubmissionRepository submissionRepository,
@@ -51,8 +43,7 @@ public class SubmissionServiceImpl implements SubmissionService {
         this.fileStorageService = fileStorageService;
     }
 
-
-
+    // Submit a new assignment or update an existing submission.
     @Override
     @Transactional
     public SubmissionResponse submitAssignment(
@@ -82,8 +73,16 @@ public class SubmissionServiceImpl implements SubmissionService {
                     "You must be enrolled in this course");
         }
 
-        if (LocalDateTime.now().isAfter(assignment.getDueDate())) {
-            throw new IllegalArgumentException("The deadline has passed");
+        LocalDateTime dueDate = assignment.getDueDate();
+
+        if (dueDate == null) {
+            throw new IllegalStateException(
+                    "The assignment deadline has not been configured");
+        }
+
+        if (!LocalDateTime.now().isBefore(dueDate)) {
+            throw new IllegalArgumentException(
+                    "The assignment deadline has passed");
         }
 
         boolean hasText = answerText != null && !answerText.isBlank();
@@ -99,9 +98,11 @@ public class SubmissionServiceImpl implements SubmissionService {
                         student.getId(), assignmentId)
                 .orElseGet(Submission::new);
 
-        // Store a new file before updating the submission record.
+        String oldStoredName = submission.getStoredFileName();
+
         SubmissionFileStorageService.StoredFile storedFile = null;
 
+        // Store the new file before updating the submission.
         if (hasFile) {
             try {
                 storedFile = fileStorageService.store(file);
@@ -110,8 +111,6 @@ public class SubmissionServiceImpl implements SubmissionService {
                         "Could not save the uploaded file", exception);
             }
         }
-
-        String oldStoredName = submission.getStoredFileName();
 
         submission.setStudent(student);
         submission.setAssignment(assignment);
@@ -126,27 +125,47 @@ public class SubmissionServiceImpl implements SubmissionService {
             submission.setFileSize(storedFile.size());
         }
 
+        // A resubmission must be graded again.
         submission.setGrade(null);
         submission.setTeacherFeedback(null);
 
-        Submission saved = submissionRepository.save(submission);
+        Submission saved;
+
+        try {
+            saved = submissionRepository.save(submission);
+            submissionRepository.flush();
+        } catch (RuntimeException exception) {
+            // If the database update fails, remove the newly stored file.
+            if (storedFile != null) {
+                try {
+                    fileStorageService.delete(storedFile.storedName());
+                } catch (IOException cleanupException) {
+                    exception.addSuppressed(cleanupException);
+                }
+            }
+
+            throw exception;
+        }
 
         // Delete the old file only after the database save succeeds.
-        if (storedFile != null && oldStoredName != null
+        if (storedFile != null
+                && oldStoredName != null
                 && !oldStoredName.equals(storedFile.storedName())) {
+
             try {
                 fileStorageService.delete(oldStoredName);
             } catch (IOException exception) {
-                // The new submission is saved; log this cleanup failure.
-                System.err.println("Could not delete old submission file: "
-                        + exception.getMessage());
+                // The submission was saved; report cleanup failure.
+                System.err.println(
+                        "Could not delete old submission file: "
+                                + exception.getMessage());
             }
         }
 
         return toResponse(saved);
     }
 
-
+    // Get the authenticated student's submission for an assignment.
     @Override
     @Transactional(readOnly = true)
     public SubmissionResponse getMySubmission(
@@ -184,6 +203,7 @@ public class SubmissionServiceImpl implements SubmissionService {
         return toResponse(submission);
     }
 
+    // Get all submissions for an assignment owned by the teacher.
     @Override
     @Transactional(readOnly = true)
     public List<SubmissionResponse> getAssignmentSubmissions(
@@ -216,6 +236,7 @@ public class SubmissionServiceImpl implements SubmissionService {
                 .toList();
     }
 
+    // Grade a student's submission.
     @Override
     @Transactional
     public SubmissionResponse gradeSubmission(
@@ -244,12 +265,24 @@ public class SubmissionServiceImpl implements SubmissionService {
                     "You can only grade submissions for your own courses");
         }
 
+        if (request == null || request.grade() == null) {
+            throw new IllegalArgumentException(
+                    "A grade is required");
+        }
+
+        if (request.grade().doubleValue() < 0
+                || request.grade().doubleValue() > 100) {
+            throw new IllegalArgumentException(
+                    "Grade must be between 0 and 100");
+        }
+
         submission.setGrade(request.grade());
         submission.setTeacherFeedback(request.teacherFeedback());
 
         return toResponse(submissionRepository.save(submission));
     }
 
+    // Download a submission file.
     @Override
     @Transactional(readOnly = true)
     public SubmissionFileDownload getSubmissionFile(
@@ -265,20 +298,19 @@ public class SubmissionServiceImpl implements SubmissionService {
                         new IllegalArgumentException("Submission not found"));
 
         Assignment assignment = submission.getAssignment();
-        Long courseId = assignment.getModule().getCourse().getId();
 
-        boolean isOwner = user.getRole() == Role.STUDENT
-                && submission.getStudent().getId().equals(user.getId());
+        boolean isOwner =
+                user.getRole() == Role.STUDENT
+                        && submission.getStudent().getId().equals(user.getId());
 
-        boolean isCourseTeacher = user.getRole() == Role.TEACHER
-                && assignment.getModule().getCourse().getTeacher()
-                .getId().equals(user.getId());
+        boolean isCourseTeacher =
+                user.getRole() == Role.TEACHER
+                        && assignment.getModule().getCourse().getTeacher()
+                        .getId().equals(user.getId());
 
-        boolean isEnrolled = user.getRole() == Role.STUDENT
-                && enrollmentRepository.existsByStudentIdAndCourseId(
-                user.getId(), courseId);
-
-        if (!isOwner && !isCourseTeacher && !isEnrolled) {
+        // Only the student who submitted the file or the course teacher
+        // can download it. Other enrolled students are not authorized.
+        if (!isOwner && !isCourseTeacher) {
             throw new IllegalArgumentException(
                     "You are not allowed to download this file");
         }
@@ -304,14 +336,14 @@ public class SubmissionServiceImpl implements SubmissionService {
                     submission.getFileName(),
                     submission.getFileContentType()
             );
+
         } catch (IOException exception) {
             throw new IllegalStateException(
                     "Could not read the submitted file", exception);
         }
     }
 
-
-
+    // Convert the entity into a response DTO.
     private SubmissionResponse toResponse(Submission submission) {
 
         User student = submission.getStudent();
@@ -336,5 +368,4 @@ public class SubmissionServiceImpl implements SubmissionService {
                 downloadUrl
         );
     }
-
 }

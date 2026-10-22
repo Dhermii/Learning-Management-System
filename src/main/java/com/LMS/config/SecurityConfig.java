@@ -36,6 +36,7 @@ public class SecurityConfig {
                                 org.springframework.http.HttpMethod.POST,
                                 "/api/users"
                         ).hasRole("DIRECTOR")
+                        .requestMatchers(HttpMethod.GET, "/api/users").hasRole("DIRECTOR")
                         .requestMatchers(
                                 org.springframework.http.HttpMethod.POST,
                                 "/api/courses"
@@ -73,10 +74,7 @@ public class SecurityConfig {
                                 "/api/assignments/*/submissions/my"
                         ).hasRole("STUDENT")
 
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/assignments/*/submissions"
-                        ).authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/assignments/*/submissions").hasRole("TEACHER")
 
                         .requestMatchers(
                                 HttpMethod.PATCH,
