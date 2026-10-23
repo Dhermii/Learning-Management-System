@@ -46,6 +46,10 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean active = true;
+
     @PrePersist
     protected void onCreate() {
         LocalDateTime now = LocalDateTime.now();

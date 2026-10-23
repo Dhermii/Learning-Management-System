@@ -1,0 +1,153 @@
+
+.director-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.director-welcome {
+  padding: 28px;
+  border-radius: 16px;
+  background: #eef2ff;
+  border: 1px solid #dbe3ff;
+}
+
+.director-eyebrow {
+  margin: 0 0 8px;
+  color: #4338ca;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.director-welcome h2 {
+  margin: 0 0 10px;
+  color: #1e1b4b;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.director-welcome p:last-child {
+  margin-bottom: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.director-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.director-stat-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.director-stat-card > span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.director-stat-card strong {
+  display: block;
+  margin: 12px 0 8px;
+  color: #1e293b;
+  font-size: 2rem;
+}
+
+.director-stat-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.director-quick-actions {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.director-section-heading h3 {
+  margin: 0 0 6px;
+}
+
+.director-section-heading p {
+  margin: 0 0 20px;
+  color: #64748b;
+}
+
+.director-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.director-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  text-align: left;
+  cursor: pointer;
+}
+
+.director-action-card:hover {
+  border-color: #818cf8;
+  background: #f8faff;
+}
+
+.director-action-icon {
+  font-size: 1.7rem;
+}
+
+.director-action-card > span:last-child {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.director-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1000px) {
+  .director-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .director-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .director-welcome,
+  .director-quick-actions {
+    padding: 18px;
+  }
+
+  .director-stats-grid {
+    gap: 12px;
+  }
+
+  .director-stat-card {
+    padding: 16px;
+  }
+
+  .director-stat-card strong {
+    font-size: 1.6rem;
+  }
+}

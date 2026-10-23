@@ -1,0 +1,147 @@
+
+.manage-assignments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ma-heading h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.ma-heading p,
+.ma-muted {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.ma-heading p {
+  margin: 0;
+}
+
+.ma-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.ma-panel h3 {
+  margin: 0 0 18px;
+  color: #1e293b;
+}
+
+.ma-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ma-select-grid label,
+.ma-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ma-select-grid select,
+.ma-form input,
+.ma-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+}
+
+.ma-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ma-form textarea {
+  resize: vertical;
+}
+
+.ma-form button {
+  align-self: flex-start;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ma-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ma-assignment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ma-assignment {
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.ma-assignment h4 {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.ma-assignment p {
+  color: #64748b;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ma-assignment small {
+  color: #475569;
+}
+
+.ma-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.ma-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.ma-success {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+@media (max-width: 650px) {
+  .ma-panel {
+    padding: 16px;
+  }
+
+  .ma-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ma-form button {
+    width: 100%;
+  }
+}

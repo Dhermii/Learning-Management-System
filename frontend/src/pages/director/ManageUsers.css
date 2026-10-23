@@ -1,0 +1,325 @@
+
+.manage-users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.manage-users-heading,
+.mu-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.manage-users-heading h2,
+.mu-panel h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.manage-users-heading p,
+.mu-panel-description {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.manage-users-count {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.manage-users-count span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.manage-users-count strong {
+  color: #312e81;
+  font-size: 1.5rem;
+}
+
+.mu-content-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.mu-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.mu-panel-description {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.mu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mu-form label {
+  margin-top: 6px;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mu-form input,
+.mu-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+}
+
+.mu-form input:focus,
+.mu-form select:focus {
+  outline: 2px solid #a5b4fc;
+  border-color: #6366f1;
+}
+
+.mu-primary-button,
+.mu-secondary-button {
+  padding: 11px 15px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mu-primary-button {
+  margin-top: 12px;
+  border: none;
+  background: #3730a3;
+  color: #ffffff;
+}
+
+.mu-primary-button:hover {
+  background: #312e81;
+}
+
+.mu-secondary-button {
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+
+.mu-primary-button:disabled,
+.mu-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mu-users-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mu-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.mu-user-item:last-child {
+  border-bottom: none;
+}
+
+.mu-user-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 700;
+}
+
+.mu-user-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.mu-user-details strong,
+.mu-user-details span {
+  overflow-wrap: anywhere;
+}
+
+.mu-user-details span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.mu-role-badge {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mu-empty {
+  padding: 18px 0;
+  color: #64748b;
+}
+
+.mu-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.mu-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mu-success {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+@media (max-width: 900px) {
+  .mu-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-users-heading,
+  .mu-list-heading {
+    align-items: flex-start;
+  }
+
+  .manage-users-count {
+    padding: 10px 12px;
+  }
+
+  .mu-panel {
+    padding: 16px;
+  }
+
+  .mu-user-item {
+    flex-wrap: wrap;
+  }
+
+  .mu-role-badge {
+    margin-left: 54px;
+  }
+}
+
+/* Account status */
+.mu-status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mu-status-active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.mu-status-inactive {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* Account action buttons */
+.mu-activate-button,
+.mu-deactivate-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.mu-activate-button {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.mu-deactivate-button {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.mu-activate-button:hover,
+.mu-deactivate-button:hover {
+  opacity: 0.8;
+}
+
+.mu-activate-button:disabled,
+.mu-deactivate-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Make user cards usable on small screens */
+.mu-user-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mu-user-details {
+  flex: 1;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .mu-user-item {
+    align-items: flex-start;
+  }
+
+  .mu-user-details {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .mu-status-badge,
+  .mu-role-badge {
+    margin-left: 0;
+  }
+
+  .mu-activate-button,
+  .mu-deactivate-button {
+    width: 100%;
+  }
+}

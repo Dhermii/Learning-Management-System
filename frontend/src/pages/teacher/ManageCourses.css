@@ -1,0 +1,28 @@
+
+.teacher-manage-courses {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.tmc-heading h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.tmc-heading p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.teacher-manage-courses > * {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .teacher-manage-courses {
+    gap: 16px;
+  }
+}

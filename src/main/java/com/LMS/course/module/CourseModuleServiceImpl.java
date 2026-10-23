@@ -72,6 +72,7 @@ public class CourseModuleServiceImpl implements CourseModuleService {
         return toResponse(moduleRepository.save(module));
     }
 
+
     @Override
     @Transactional(readOnly = true)
     public List<CourseModuleResponse> getCourseModules(
@@ -86,18 +87,24 @@ public class CourseModuleServiceImpl implements CourseModuleService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("Course not found"));
 
+        // Directors can view modules for administrative purposes.
+        boolean isDirector = user.getRole() == Role.DIRECTOR;
+
+        // Teachers can view modules for courses they teach.
         boolean isCourseTeacher =
                 user.getRole() == Role.TEACHER
+                        && course.getTeacher() != null
                         && course.getTeacher().getId().equals(user.getId());
 
+        // Students can view modules only for courses they are enrolled in.
         boolean isEnrolledStudent =
                 user.getRole() == Role.STUDENT
                         && enrollmentRepository.existsByStudentIdAndCourseId(
                         user.getId(), courseId);
 
-        if (!isCourseTeacher && !isEnrolledStudent) {
+        if (!isDirector && !isCourseTeacher && !isEnrolledStudent) {
             throw new IllegalArgumentException(
-                    "You must teach or be enrolled in this course to view its modules");
+                    "You are not authorized to view this course's modules");
         }
 
         return moduleRepository
@@ -106,6 +113,7 @@ public class CourseModuleServiceImpl implements CourseModuleService {
                 .map(this::toResponse)
                 .toList();
     }
+
 
     private CourseModuleResponse toResponse(CourseModule module) {
         return new CourseModuleResponse(

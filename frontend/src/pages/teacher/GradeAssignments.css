@@ -1,0 +1,44 @@
+
+.teacher-grade-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.teacher-grade-heading h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.teacher-grade-heading p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.tg-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.tg-loading {
+  padding: 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #64748b;
+}
+
+/* Keep the existing grading component usable on narrow screens. */
+.teacher-grade-page > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .teacher-grade-page {
+    gap: 16px;
+  }
+}

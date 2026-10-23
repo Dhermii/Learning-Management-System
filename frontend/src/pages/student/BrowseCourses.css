@@ -1,0 +1,60 @@
+
+.student-browse-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.student-search-label {
+  color: #183b63;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.student-search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #183b63;
+  font: inherit;
+}
+
+.student-search-input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563a6;
+}
+
+.student-full-button {
+  width: 100%;
+}
+
+.student-success {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ecfdf3;
+  color: #067647;
+}
+
+@media (max-width: 600px) {
+  .student-browse-page .student-course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.student-enrolled-button,
+.student-enrolled-button:disabled {
+  background-color: #e5e7eb;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.student-enrolled-button:disabled {
+  pointer-events: none;
+}

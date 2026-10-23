@@ -1,0 +1,146 @@
+
+.student-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.student-profile-heading h1 {
+  margin: 0 0 8px;
+  color: #183b63;
+  font-size: 28px;
+}
+
+.student-profile-heading p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.student-profile-card {
+  overflow: hidden;
+  border: 1px solid #e3e9f1;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.student-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  background: #edf4fd;
+}
+
+.student-profile-avatar {
+  display: grid;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2563a6;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.student-profile-banner h2 {
+  margin: 0 0 6px;
+  color: #183b63;
+  overflow-wrap: anywhere;
+}
+
+.student-profile-banner p {
+  margin: 0 0 10px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.student-role-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.student-profile-details {
+  padding: 24px 28px;
+}
+
+.student-profile-details h3 {
+  margin: 0 0 12px;
+  color: #183b63;
+}
+
+.student-profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.student-profile-row:last-child {
+  border-bottom: 0;
+}
+
+.student-profile-row span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.student-profile-row strong {
+  max-width: 60%;
+  color: #183b63;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.student-profile-note {
+  margin: 0;
+  padding: 16px 28px;
+  border-top: 1px solid #e3e9f1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .student-profile-banner {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .student-profile-avatar {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+  }
+
+  .student-profile-details {
+    padding: 20px;
+  }
+
+  .student-profile-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .student-profile-row strong {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .student-profile-note {
+    padding: 16px 20px;
+  }
+}

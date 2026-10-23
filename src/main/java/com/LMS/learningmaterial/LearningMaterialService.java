@@ -87,6 +87,7 @@ public class LearningMaterialService {
         }
     }
 
+
     @Transactional(readOnly = true)
     public List<LearningMaterial> getMaterials(
             Long moduleId,
@@ -102,8 +103,11 @@ public class LearningMaterialService {
 
         Course course = module.getCourse();
 
+        boolean isDirector = user.getRole() == Role.DIRECTOR;
+
         boolean isCourseTeacher =
                 user.getRole() == Role.TEACHER
+                        && course.getTeacher() != null
                         && course.getTeacher().getId().equals(user.getId());
 
         boolean isEnrolledStudent =
@@ -111,14 +115,16 @@ public class LearningMaterialService {
                         && enrollmentRepository.existsByStudentIdAndCourseId(
                         user.getId(), course.getId());
 
-        if (!isCourseTeacher && !isEnrolledStudent) {
+        if (!isDirector && !isCourseTeacher && !isEnrolledStudent) {
             throw new IllegalArgumentException(
-                    "You must teach or be enrolled in this course to view its materials");
+                    "You are not authorized to view this course's materials");
         }
 
         return materialRepository
                 .findByCourseModuleIdOrderByCreatedAtDesc(moduleId);
     }
+
+
 
     @Transactional(readOnly = true)
     public LearningMaterial getMaterial(
@@ -135,8 +141,11 @@ public class LearningMaterialService {
 
         Course course = material.getCourseModule().getCourse();
 
+        boolean isDirector = user.getRole() == Role.DIRECTOR;
+
         boolean isCourseTeacher =
                 user.getRole() == Role.TEACHER
+                        && course.getTeacher() != null
                         && course.getTeacher().getId().equals(user.getId());
 
         boolean isEnrolledStudent =
@@ -144,13 +153,14 @@ public class LearningMaterialService {
                         && enrollmentRepository.existsByStudentIdAndCourseId(
                         user.getId(), course.getId());
 
-        if (!isCourseTeacher && !isEnrolledStudent) {
+        if (!isDirector && !isCourseTeacher && !isEnrolledStudent) {
             throw new IllegalArgumentException(
-                    "You are not allowed to access this learning material");
+                    "You are not authorized to access this learning material");
         }
 
         return material;
     }
+
 
     public java.nio.file.Path getFilePath(LearningMaterial material) {
         return storageService.getFilePath(material.getStoredName());

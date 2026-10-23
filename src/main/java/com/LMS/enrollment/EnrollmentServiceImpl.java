@@ -9,8 +9,10 @@ import com.LMS.user.User;
 import com.LMS.user.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
+
 
 @Service
 public class EnrollmentServiceImpl implements EnrollmentService {
@@ -49,10 +51,12 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
         if (enrollmentRepository.existsByStudentIdAndCourseId(
                 student.getId(), course.getId())) {
-            throw new IllegalArgumentException(
-                    "You are already enrolled in this course");
-        }
 
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "You are already enrolled in this course"
+            );
+        }
         Enrollment enrollment = new Enrollment();
         enrollment.setStudent(student);
         enrollment.setCourse(course);

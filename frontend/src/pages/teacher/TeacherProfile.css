@@ -1,0 +1,106 @@
+
+.teacher-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.teacher-profile-heading h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.teacher-profile-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+.teacher-profile-card {
+  width: 100%;
+  max-width: 760px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.teacher-profile-banner {
+  height: 130px;
+  background: linear-gradient(120deg, #1d4ed8, #60a5fa);
+}
+
+.teacher-profile-body {
+  padding: 0 28px 28px;
+}
+
+.teacher-profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin-top: -43px;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.teacher-profile-body h3 {
+  margin: 16px 0 8px;
+  color: #1e293b;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.teacher-profile-role {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.teacher-profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.teacher-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.teacher-profile-field span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.teacher-profile-field strong {
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .teacher-profile-body {
+    padding: 0 18px 20px;
+  }
+
+  .teacher-profile-banner {
+    height: 100px;
+  }
+
+  .teacher-profile-fields {
+    grid-template-columns: 1fr;
+  }
+}

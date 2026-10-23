@@ -6,6 +6,8 @@ import com.LMS.user.dto.UserResponse;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -13,7 +15,7 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-
+    private final PasswordEncoder passwordEncoder;
 
     public UserServiceImpl(
             UserRepository userRepository,
@@ -34,19 +36,39 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
-        if (userRepository.existsByEmailIgnoreCase(request.email().trim())) {
-            throw new IllegalArgumentException("Email is already registered");
+
+        String email = request.email().trim().toLowerCase();
+
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new DuplicateEmailException(
+                    "Email is already registered"
+            );
         }
 
         User user = new User();
         user.setFirstName(request.firstName().trim());
         user.setLastName(request.lastName().trim());
-        user.setEmail(request.email().trim().toLowerCase());
+        user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.password()));
         user.setRole(request.role());
 
         User savedUser = userRepository.save(user);
         return toResponse(savedUser);
+    }
+    @Override
+    @Transactional
+    public UserResponse updateUserStatus(Long id, boolean active) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+
+        user.setActive(active);
+
+        User updatedUser = userRepository.save(user);
+
+        return toResponse(updatedUser);
     }
 
     private UserResponse toResponse(User user) {
@@ -56,10 +78,8 @@ public class UserServiceImpl implements UserService {
                 user.getLastName(),
                 user.getEmail(),
                 user.getRole(),
-                user.getCreatedAt()
+                user.getCreatedAt(),
+                user.isActive()
         );
     }
-
-    private final PasswordEncoder passwordEncoder;
 }
-

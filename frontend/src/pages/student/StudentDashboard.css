@@ -1,0 +1,152 @@
+
+.student-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.student-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #183b63, #2563a6);
+  color: #fff;
+}
+
+.student-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+}
+
+.student-welcome h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.student-welcome p:last-child {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.student-welcome-icon {
+  font-size: 52px;
+}
+
+.student-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.student-stat-card {
+  padding: 22px;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.student-stat-icon {
+  font-size: 25px;
+}
+
+.student-stat-card p {
+  margin: 14px 0 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.student-stat-card strong {
+  color: #183b63;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.student-section-heading h2 {
+  margin: 0 0 5px;
+  color: #183b63;
+  font-size: 21px;
+}
+
+.student-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.student-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.student-quick-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.student-quick-grid button:hover {
+  border-color: #2563a6;
+  transform: translateY(-2px);
+}
+
+.student-quick-grid button > span {
+  font-size: 26px;
+}
+
+.student-quick-grid button strong {
+  color: #183b63;
+  font-size: 16px;
+}
+
+.student-quick-grid button small {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.student-error {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #b42318;
+}
+
+.student-message {
+  color: #64748b;
+}
+
+@media (max-width: 700px) {
+  .student-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-welcome {
+    padding: 22px;
+  }
+
+  .student-welcome-icon {
+    font-size: 36px;
+  }
+}

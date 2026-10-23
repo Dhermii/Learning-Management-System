@@ -1,0 +1,160 @@
+
+.student-courses-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.student-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.student-page-heading h1 {
+  margin: 0 0 8px;
+  color: #183b63;
+  font-size: 28px;
+}
+
+.student-page-heading p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.student-primary-button,
+.student-outline-button {
+  min-height: 42px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.student-primary-button {
+  border: 1px solid #2563a6;
+  background: #2563a6;
+  color: #fff;
+}
+
+.student-primary-button:hover {
+  background: #183b63;
+}
+
+.student-outline-button {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #183b63;
+}
+
+.student-outline-button:hover {
+  border-color: #2563a6;
+  background: #f5f9ff;
+}
+
+.student-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.student-course-card {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.student-course-card-banner {
+  display: grid;
+  min-height: 100px;
+  place-items: center;
+  background: #eaf2fc;
+  font-size: 38px;
+}
+
+.student-course-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+}
+
+.student-course-code {
+  color: #2563a6;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.student-course-card h2 {
+  margin: 0;
+  color: #183b63;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.student-course-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.student-course-card .student-outline-button {
+  margin-top: auto;
+}
+
+.student-empty-state {
+  padding: 38px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.student-empty-state > span {
+  font-size: 36px;
+}
+
+.student-empty-state h2 {
+  color: #183b63;
+}
+
+.student-empty-state p,
+.student-muted {
+  color: #64748b;
+}
+
+.student-empty-state .student-primary-button {
+  margin-top: 12px;
+}
+
+@media (max-width: 950px) {
+  .student-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .student-course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-page-heading {
+    align-items: stretch;
+  }
+
+  .student-page-heading .student-primary-button {
+    width: 100%;
+  }
+}

@@ -6,7 +6,10 @@ import com.LMS.user.dto.UserResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
+import com.LMS.user.dto.UpdateUserStatusRequest;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 @RestController
@@ -29,5 +32,25 @@ public class UserController {
     public UserResponse createUser(
             @Valid @RequestBody CreateUserRequest request) {
         return userService.createUser(request);
+    }
+    @PatchMapping("/{id}/status")
+    public UserResponse updateUserStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateUserStatusRequest request) {
+
+        return userService.updateUserStatus(
+                id,
+                request.active()
+        );
+    }
+
+    @ExceptionHandler(DuplicateEmailException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleDuplicateEmail(
+            DuplicateEmailException exception) {
+        return new ErrorResponse(exception.getMessage());
+    }
+
+    public record ErrorResponse(String message) {
     }
 }

@@ -10,4 +10,6 @@ public interface UserService {
     List<UserResponse> getAllUsers();
 
     UserResponse createUser(CreateUserRequest request);
+
+    UserResponse updateUserStatus(Long id, boolean active);
 }
